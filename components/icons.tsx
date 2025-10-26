@@ -1,4 +1,3 @@
-
 export {
   Home,
   ShoppingCart,
@@ -25,5 +24,10 @@ export {
   ChevronDown,
   ChevronRight,
   Search,
-  Printer
+  Printer,
+  Wallet,
+  TrendingUp,
+  TrendingDown,
+  ArrowUpCircle,
+  ArrowDownCircle
 } from 'lucide-react';

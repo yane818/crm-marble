@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Sidebar from './components/layout/Sidebar';
@@ -9,6 +8,7 @@ import Produits from './pages/Produits';
 import Stock from './pages/Stock';
 import PlaceholderPage from './pages/PlaceholderPage';
 import Dashboard from './pages/Dashboard';
+import Caisse from './pages/Caisse';
 
 const App: React.FC = () => {
   return (
@@ -39,7 +39,7 @@ const MainLayout: React.FC = () => {
             <Routes>
               <Route path="/" element={<Dashboard />} />
               <Route path="/Bon De Commande" element={<BonDeCommande />} />
-              <Route path="/Caisse" element={<PlaceholderPage title="Caisse" />} />
+              <Route path="/Caisse" element={<Caisse />} />
               <Route path="/Livraison" element={<PlaceholderPage title="Livraison" />} />
               <Route path="/Achats" element={<PlaceholderPage title="Achats" />} />
               <Route path="/Mouvement Produit" element={<PlaceholderPage title="Mouvement Produit" />} />
