@@ -1,10 +1,9 @@
-
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import {
   Home,
   ShoppingCart, DollarSign, Truck, Package, Replace, LineChart, Users,
-  FileText, BarChart2, Cog, DatabaseBackup, UserIcon, Clock, Building, User
+  FileText, BarChart2, Cog, DatabaseBackup, UserIcon, Clock, Building, User, ChevronsLeft, ChevronsRight
 } from '../icons';
 
 interface SidebarProps {
@@ -33,12 +32,20 @@ const navItems = [
   { icon: DatabaseBackup, label: 'Sauvegarder Data Base', path: '/Sauvegarder Data Base' },
 ];
 
-const Sidebar: React.FC<SidebarProps> = ({ isOpen }) => {
+const Sidebar: React.FC<SidebarProps> = ({ isOpen, setIsOpen }) => {
   const activeLinkClass = "bg-blue-600 text-white";
   const inactiveLinkClass = "text-gray-300 hover:bg-gray-700 hover:text-white";
 
   return (
-    <div className={`flex flex-col h-screen bg-gray-800 text-white transition-all duration-300 ${isOpen ? 'w-64' : 'w-20'}`}>
+    <div className={`relative flex flex-col h-screen bg-gray-800 text-white transition-all duration-300 ${isOpen ? 'w-64' : 'w-20'}`}>
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className="absolute top-7 -right-3 z-10 p-1.5 bg-gray-700 text-white rounded-full shadow-md cursor-pointer hover:bg-blue-600 focus:outline-none transition-colors"
+        aria-label={isOpen ? "Réduire la barre latérale" : "Développer la barre latérale"}
+      >
+        {isOpen ? <ChevronsLeft className="h-4 w-4" /> : <ChevronsRight className="h-4 w-4" />}
+      </button>
+
       <div className="flex items-center justify-center h-20 border-b border-gray-700 flex-shrink-0">
         <h1 className={`text-2xl font-bold ${!isOpen && 'hidden'}`}>Marble ERP</h1>
         <Package className={`h-8 w-8 ${isOpen && 'hidden'}`} />

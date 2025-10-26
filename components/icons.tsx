@@ -29,5 +29,7 @@ export {
   TrendingUp,
   TrendingDown,
   ArrowUpCircle,
-  ArrowDownCircle
+  ArrowDownCircle,
+  ChevronsLeft,
+  ChevronsRight
 } from 'lucide-react';
